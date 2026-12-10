@@ -5,19 +5,22 @@
 #         self.next = next
 class Solution:
     def mergeTwoLists(self, list1: ListNode | None, list2: ListNode | None) -> ListNode | None:
-        d=ListNode(-1)
-        c=d
-        while(list1 and list2):
-            if (list1.val<=list2.val):
-                c.next=list1
-                list1=list1.next
-            else:
-                c.next=list2
-                list2=list2.next
-            c=c.next
-        if(list1):
-            c.next=list1
-        else:
-            c.next=list2
-        return d.next
-        
+        m=[]
+        n=[]
+        while(list1!=None):
+            a=list1.val
+            m.append(a)
+            list1=list1.next
+        while(list2!=None):
+            b=list2.val
+            n.append(b)
+            list2=list2.next
+        a=m+n
+        b=sorted(a)
+        res=ListNode(10)
+        a=res
+        for i in range(len(b)):
+            a.next=ListNode(b[i])
+            a=a.next
+        return res.next
+            
