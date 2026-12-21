@@ -5,26 +5,33 @@
 #         self.next = next
 class Solution:
     def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
-        m=''
-        n=''
-        while(l1):
-            c=str(l1.val)
-            m+=c
-            l1=l1.next
+
+
+        
+        prev = None
+        cur = l1
+
+        while cur:
+            nextnode = cur.next
+            cur.next = prev
+            prev = cur
+            cur = nextnode
+        while prev:
+            m.append(prev.val)
+            prev=prev.next
+
+        govind=None
+        rent=l2
         while(l2):
-            d=str(l2.val)
-            n+=d
-            l2=l2.next
-        a=m[::-1]
-        b=n[::-1]
-        c=int(a)+int(b)
+            n=l2.next
+            l2.next=govind
+            govind=l2
+            l2=n
+        while(rent):
+            n.append(rent.val)
+            rent=rent.next
+
+
+
+
         
-        d=str(c)[::-1]
-        res=ListNode(10)
-        t=res
-        
-        for i in range(len(d)):
-            g=int(d[i])
-            t.next=ListNode(g)
-            t=t.next
-        return res.next
