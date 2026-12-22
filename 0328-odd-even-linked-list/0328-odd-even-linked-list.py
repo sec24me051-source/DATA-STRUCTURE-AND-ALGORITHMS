@@ -11,14 +11,14 @@ class Solution:
         d=b
         p=1
         while(head):
-            nextnode=head.next
+            govind=head.next
             if(p%2==1):
                 c.next=head
                 c=c.next
             else:
                 d.next=head
                 d=d.next
-            head=nextnode
+            head=govind
             p+=1
         c.next=b.next
         d.next=None
