@@ -7,24 +7,45 @@ class Solution:
     def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
         prev=None
         while(head):
-            nextnode=head.next
+            temp=head.next
             head.next=prev
             prev=head
-            head=nextnode
-        g=1
-        d=ListNode(0)
-        d.next=prev
-        c=d
+            head=temp
+        govind=1
+        c=ListNode()
+        c.next=prev
+        j=c
+        while(govind<n):
+            j=j.next
+            govind+=1
+        j.next=j.next.next
+        c=c.next
+        prev=None
+        while(c):
+            temp=c.next
+            c.next=prev
+            prev=c
+            c=temp
+        return prev
 
-        while(g<n):
-            c=c.next
-            g+=1
-        c.next=c.next.next
-        prev=d.next
-        govind=None
-        while(prev):
-            raj=prev.next
-            prev.next=govind
-            govind=prev
-            prev=raj
-        return govind
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
